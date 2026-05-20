@@ -1,0 +1,87 @@
+<!--
+  index.html — Scientific Calculator
+  Semantic HTML structure for a premium dark-themed scientific calculator.
+  No inline styles or scripts.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A premium dark-themed scientific calculator with gold and purple accents." />
+    <title>Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <main class="calculator" id="calculator">
+
+        <!-- ─── Display Panel ─── -->
+        <section class="display-panel" id="display-panel">
+            <output class="display-value" id="display">0</output>
+        </section>
+
+        <!-- ─── Button Grid ─── -->
+        <section class="button-grid">
+
+            <!-- Row 1 — Scientific functions -->
+            <button class="btn btn-scientific" data-action="sin">sin</button>
+            <button class="btn btn-scientific" data-action="cos">cos</button>
+            <button class="btn btn-scientific" data-action="tan">tan</button>
+            <button class="btn btn-scientific" data-action="log">log</button>
+            <button class="btn btn-scientific" data-action="ln">ln</button>
+
+            <!-- Row 2 — More scientific functions -->
+            <button class="btn btn-scientific" data-action="sqrt">√</button>
+            <button class="btn btn-scientific" data-action="square">x²</button>
+            <button class="btn btn-scientific" data-action="power">xʸ</button>
+            <button class="btn btn-scientific" data-action="exp">eˣ</button>
+            <button class="btn btn-scientific" data-action="tenx">10ˣ</button>
+
+            <!-- Row 3 — Constants + utility -->
+            <button class="btn btn-scientific" data-action="pi">π</button>
+            <button class="btn btn-scientific" data-action="euler">e</button>
+            <button class="btn btn-utility" data-action="percent">%</button>
+            <button class="btn btn-utility" data-action="clear">AC</button>
+            <button class="btn btn-utility" data-action="backspace">⌫</button>
+
+            <!-- Row 4 — Digits 7-9, toggle sign, divide -->
+            <button class="btn btn-digit" data-action="digit" data-value="7">7</button>
+            <button class="btn btn-digit" data-action="digit" data-value="8">8</button>
+            <button class="btn btn-digit" data-action="digit" data-value="9">9</button>
+            <button class="btn btn-utility" data-action="toggleSign">+/−</button>
+            <button class="btn btn-operator" data-action="operator" data-value="/">÷</button>
+
+            <!-- Row 5 — Digits 4-6, open-paren, multiply -->
+            <button class="btn btn-digit" data-action="digit" data-value="4">4</button>
+            <button class="btn btn-digit" data-action="digit" data-value="5">5</button>
+            <button class="btn btn-digit" data-action="digit" data-value="6">6</button>
+            <button class="btn btn-paren" data-action="paren" data-value="(">(</button>
+            <button class="btn btn-operator" data-action="operator" data-value="*">×</button>
+
+            <!-- Row 6 — Digits 1-3, close-paren, minus -->
+            <button class="btn btn-digit" data-action="digit" data-value="1">1</button>
+            <button class="btn btn-digit" data-action="digit" data-value="2">2</button>
+            <button class="btn btn-digit" data-action="digit" data-value="3">3</button>
+            <button class="btn btn-paren" data-action="paren" data-value=")">)</button>
+            <button class="btn btn-operator" data-action="operator" data-value="-">−</button>
+
+            <!-- Row 7 — 0, decimal, equals, plus -->
+            <button class="btn btn-digit btn-wide" data-action="digit" data-value="0">0</button>
+            <button class="btn btn-digit" data-action="decimal">.</button>
+            <button class="btn btn-equals" data-action="equals">=</button>
+            <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

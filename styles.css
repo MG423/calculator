@@ -1,0 +1,236 @@
+/*
+ * styles.css — Scientific Calculator
+ * All visual styling, layout, colour variables, transitions, and polish.
+ * Uses CSS custom properties so the theme is easy to tweak in one place.
+ */
+/* ──────────────────── Custom Properties ──────────────────── */
+:root {
+  /* Background tones */
+  --bg-body:          #0a0a0f;
+  --bg-calculator:    #141420;
+  --bg-display:       #1a1a2e;
+  --bg-btn:           #1e1e32;
+  /* Accent colours */
+  --gold:             #d4a843;
+  --gold-dim:         #a8842f;
+  --gold-glow:        rgba(212, 168, 67, 0.25);
+  --purple:           #9b6dff;
+  --purple-dim:       #7a52cc;
+  --purple-glow:      rgba(155, 109, 255, 0.25);
+  /* Text colours */
+  --text-primary:     #f0ece4;
+  --text-secondary:   #b0aaa0;
+  --text-display:     #fffaf0;
+  /* Utility */
+  --btn-radius:       14px;
+  --calc-radius:      24px;
+  --transition-fast:  0.18s ease;
+  --transition-med:   0.3s ease;
+  /* Font */
+  --font-family:      'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+/* ──────────────────── Reset & Base ──────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: var(--font-family);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Subtle background grain */
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(155, 109, 255, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(212, 168, 67, 0.04) 0%, transparent 60%);
+}
+/* ──────────────────── Calculator Shell ──────────────────── */
+.calculator {
+  width: 420px;
+  background: var(--bg-calculator);
+  border-radius: var(--calc-radius);
+  padding: 24px;
+  box-shadow:
+    0 4px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(155, 109, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  user-select: none;
+}
+/* ──────────────────── Display Panel ──────────────────── */
+.display-panel {
+  background: var(--bg-display);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(212, 168, 67, 0.18);
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.4),
+    0 0 18px var(--gold-glow);
+  min-height: 88px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.display-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text-display);
+  text-align: right;
+  word-break: break-all;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  width: 100%;
+  transition: font-size var(--transition-fast);
+}
+/* Shrink text when content gets long */
+.display-value.shrink {
+  font-size: 1.6rem;
+}
+/* Error state */
+.display-value.error {
+  font-size: 1.05rem;
+  color: var(--gold);
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* ──────────────────── Button Grid ──────────────────── */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+/* ──────────────────── Base Button ──────────────────── */
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-btn);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 16px 0;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  background: #282848;
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+  filter: brightness(0.85);
+}
+/* Ripple pseudo-element on press */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+    rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.btn:active::after {
+  opacity: 1;
+}
+/* ──────────────────── Button Variants ──────────────────── */
+/* Scientific (purple accent) */
+.btn-scientific {
+  background: rgba(155, 109, 255, 0.1);
+  color: var(--purple);
+  font-size: 0.95rem;
+  border-color: rgba(155, 109, 255, 0.12);
+}
+.btn-scientific:hover {
+  background: rgba(155, 109, 255, 0.2);
+  border-color: rgba(155, 109, 255, 0.3);
+  box-shadow: 0 4px 20px var(--purple-glow);
+}
+/* Digit buttons */
+.btn-digit {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+/* Operator buttons (gold accent) */
+.btn-operator {
+  background: rgba(212, 168, 67, 0.1);
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 600;
+  border-color: rgba(212, 168, 67, 0.12);
+}
+.btn-operator:hover {
+  background: rgba(212, 168, 67, 0.2);
+  border-color: rgba(212, 168, 67, 0.3);
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+/* Utility buttons (AC, backspace, %, +/-) */
+.btn-utility {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.btn-utility[data-action="clear"] {
+  color: #f06060;
+}
+.btn-utility[data-action="clear"]:hover {
+  background: rgba(240, 96, 96, 0.15);
+  border-color: rgba(240, 96, 96, 0.25);
+}
+/* Parentheses */
+.btn-paren {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+}
+/* Equals button — gold accent, prominent */
+.btn-equals {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+  color: #1a1a2e;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+.btn-equals:hover {
+  background: linear-gradient(135deg, #e0b84d 0%, var(--gold) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(212, 168, 67, 0.4);
+}
+.btn-equals:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 8px var(--gold-glow);
+}
+/* Wide zero button */
+.btn-wide {
+  grid-column: span 2;
+}
+/* ──────────────────── Subtle Animations ──────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.calculator {
+  animation: fadeIn 0.6s ease-out;
+}
+/* ──────────────────── Focus Styles (keyboard accessibility) ──────────────────── */
+.btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
